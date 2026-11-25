@@ -23,4 +23,10 @@ export const CONTENT_LIMITS = {
     name: 80,
     body: 5000,
   },
+  contact: {
+    name: 100,
+    email: 254,
+    goal: 2000,
+    goalMin: 10,
+  },
 } as const;
