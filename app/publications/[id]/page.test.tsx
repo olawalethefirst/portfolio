@@ -57,7 +57,9 @@ it("renders the published article with tags and reading time", async () => {
   });
   render(await PublicationPage({ params }));
   expect(
-    screen.getByRole("heading", { name: "Designing for trust" }),
+    screen.getByRole("heading", {
+      name: "A practical framework for legible decisions.",
+    }),
   ).toBeTruthy();
   expect(screen.getByRole("list", { name: "Topics" }).textContent).toContain(
     "Product strategy",
