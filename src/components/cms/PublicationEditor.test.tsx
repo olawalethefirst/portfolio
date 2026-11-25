@@ -197,6 +197,9 @@ describe("publication CMS", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Title" }), {
       target: { value: "My unsaved story" },
     });
+    fireEvent.change(screen.getByRole("textbox", { name: "Summary" }), {
+      target: { value: "My unsaved summary" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Preview card" }));
     expect(
       await screen.findByRole("article", { name: "My unsaved story" }),
@@ -215,7 +218,7 @@ describe("publication CMS", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: "My unsaved story",
+        name: "My unsaved summary",
       }),
     ).toBeTruthy();
     expect(
@@ -342,7 +345,7 @@ describe("publication CMS", () => {
     expect(request).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("button", { name: "Preview article" }));
     expect(
-      await screen.findByRole("heading", { name: "Untitled publication" }),
+      await screen.findByRole("heading", { name: "Your publication summary will appear here." }),
     ).toBeTruthy();
     expect(screen.getByText(/Preview placeholders/)).toBeTruthy();
   });

@@ -17,8 +17,8 @@ export interface PublicationDetailsData {
   };
   publishedAt: string;
   readingTimeMinutes: number;
+  summary: string;
   tags: readonly string[];
-  title: string;
 }
 
 export interface PublicationDetailsProps {
@@ -64,7 +64,7 @@ export function PublicationDetails({ publication }: PublicationDetailsProps) {
             className="w-full text-balance text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl"
             id="publication-title"
           >
-            {publication.title}
+            {publication.summary}
           </h1>
         </SectionContainer>
       </div>

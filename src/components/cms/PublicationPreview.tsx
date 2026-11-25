@@ -48,7 +48,9 @@ export function PublicationPreview({
       {mode === "detail" ? (
         <PublicationDetails
           publication={{
-            title,
+            summary:
+              value.summary.trim() ||
+              "Your publication summary will appear here.",
             cover,
             publishedAt: date,
             tags,

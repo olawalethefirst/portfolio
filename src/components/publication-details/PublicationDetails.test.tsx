@@ -41,8 +41,8 @@ const decisionState = "reviewable";
   },
   publishedAt: "2026-09-18",
   readingTimeMinutes: 8,
+  summary: "A practical framework for making complex product decisions legible, accountable, and easier for teams to trust.",
   tags: ["Product strategy", "Systems thinking", "Research"],
-  title: "Designing for trust in invisible systems",
 } as const;
 
 describe("PublicationDetails", () => {
@@ -50,12 +50,12 @@ describe("PublicationDetails", () => {
     render(<PublicationDetails publication={publication} />);
 
     const article = screen.getByRole("article", {
-      name: publication.title,
+      name: publication.summary,
     });
     const cover = within(article).getByAltText(publication.cover.alt);
     const title = within(article).getByRole("heading", {
       level: 1,
-      name: publication.title,
+      name: publication.summary,
     });
     const topics = within(article).getByRole("list", { name: "Topics" });
     const publicationDate = within(article).getByText("Sep 18, 2026");

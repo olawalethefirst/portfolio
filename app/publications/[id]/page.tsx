@@ -54,7 +54,7 @@ export default async function PublicationPage({
         </SectionContainer>
         <PublicationDetails
           publication={{
-            title: published.title,
+            summary: published.summary,
             bodyMarkdown: published.bodyMarkdown,
             cover: { src: published.coverSrc, alt: published.coverAlt },
             publishedAt: published.publishedOn,
