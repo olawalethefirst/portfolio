@@ -31,44 +31,67 @@ export function AboutCtaSection({
   // Null on the server and when unknown: the text stays fully readable. The
   // preference is read when the page loads, not followed live.
   const animate = useReducedMotion() === false;
-  useGSAP((context) => {
-    if (!animate || !summaryRef.current) return;
-    let cancelled = false;
-    const setup = context.add("setupReveal", () => {
-      if (cancelled || !summaryRef.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const { animation } = createSummaryReveal(summaryRef.current);
-      ScrollTrigger.create({
-        trigger: summaryRef.current,
-        animation,
-        start: "clamp(top 85%)",
-        end: "clamp(bottom 55%)",
-        scrub: true,
-        invalidateOnRefresh: true,
+  useGSAP(
+    (context) => {
+      if (!animate || !summaryRef.current) return;
+      let cancelled = false;
+      const setup = context.add("setupReveal", () => {
+        if (cancelled || !summaryRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const { animation } = createSummaryReveal(summaryRef.current);
+        ScrollTrigger.create({
+          trigger: summaryRef.current,
+          animation,
+          start: "clamp(top 85%)",
+          end: "clamp(bottom 55%)",
+          scrub: true,
+          invalidateOnRefresh: true,
+        });
       });
-    });
-    if (document.fonts?.status === "loading") {
-      void document.fonts.ready.then(() => setup());
-    } else {
-      setup();
-    }
-    return () => { cancelled = true; };
-  }, { scope: sectionRef, dependencies: [animate, summary], revertOnUpdate: true });
+      if (document.fonts?.status === "loading") {
+        void document.fonts.ready.then(() => setup());
+      } else {
+        setup();
+      }
+      return () => {
+        cancelled = true;
+      };
+    },
+    {
+      scope: sectionRef,
+      dependencies: [animate, summary],
+      revertOnUpdate: true,
+    },
+  );
 
   return (
-    <PerspectiveGridSection ref={sectionRef} gridOpacity={0.2} aria-labelledby={titleId} className="relative flex min-h-dvh items-center bg-surface pt-16 pb-[var(--navigation-bottom-clearance)] lg:pt-28">
+    <PerspectiveGridSection
+      id="about"
+      ref={sectionRef}
+      gridOpacity={0.2}
+      aria-labelledby={titleId}
+      className="relative flex min-h-dvh items-center bg-surface pt-16 pb-[var(--navigation-bottom-clearance)] lg:pt-28"
+    >
       <SectionContainer>
-        <h2 id={titleId} className="mb-2 text-center text-sm font-medium text-muted lg:mb-3">
+        <h2
+          id={titleId}
+          className="mb-2 text-center text-sm font-medium text-muted lg:mb-3"
+        >
           {heading}
         </h2>
         <div className="mx-auto max-w-[36ch] text-[clamp(1.25rem,1.5vw,1.5rem)]">
-          <p ref={summaryRef} className="text-justify leading-[1.35] font-medium tracking-tight whitespace-pre-wrap [overflow-wrap:anywhere]">
+          <p
+            ref={summaryRef}
+            className="text-justify leading-[1.35] font-medium tracking-tight whitespace-pre-wrap [overflow-wrap:anywhere]"
+          >
             {summary}
           </p>
           <div className="mt-5 flex justify-center">
             <Button
               href="/contact"
-              startContent={<MailPen aria-hidden="true" className="size-5 shrink-0" />}
+              startContent={
+                <MailPen aria-hidden="true" className="size-5 shrink-0" />
+              }
               size="md"
               variant="outline"
             >
