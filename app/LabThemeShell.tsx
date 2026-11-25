@@ -10,7 +10,9 @@ import type { ThemeName } from "@/src/theme/theme";
 import { useAppearance } from "@/src/theme/AppearanceProvider";
 
 const navigationItems = [
-  { href: "/", label: "Home" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#publications", label: "Publications" },
+  { href: "/#about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

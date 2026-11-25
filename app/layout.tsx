@@ -32,6 +32,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme={choice.theme ?? DEFAULT_THEME.theme}
       data-mode={choice.mode ?? DEFAULT_THEME.mode}
+      // Next.js keeps route transitions instant while in-page jumps scroll smoothly.
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       // The head script may switch data-mode to the device's scheme before hydration.
       suppressHydrationWarning

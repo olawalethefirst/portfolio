@@ -1,4 +1,8 @@
-import { fireEvent, render as baseRender, screen } from "@testing-library/react";
+import {
+  fireEvent,
+  render as baseRender,
+  screen,
+} from "@testing-library/react";
 import type { ReactElement } from "react";
 import {
   afterAll,
@@ -61,7 +65,7 @@ describe("LabThemeShell", () => {
     expect(screen.getByRole("button", { name: "Settings" })).toBeTruthy();
   });
 
-  it("links to the home page and contact form", () => {
+  it("links to the home sections and contact form", () => {
     render(
       <LabThemeShell>
         <main>Lab preview</main>
@@ -71,11 +75,10 @@ describe("LabThemeShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
 
     expect(
-      screen.getByRole("link", { name: "Home" }).getAttribute("href"),
-    ).toBe("/");
-    expect(
-      screen.getByRole("link", { name: "Contact" }).getAttribute("href"),
-    ).toBe("/contact");
+      ["Projects", "Publications", "About", "Contact"].map((name) =>
+        screen.getByRole("link", { name }).getAttribute("href"),
+      ),
+    ).toEqual(["/#projects", "/#publications", "/#about", "/contact"]);
     expect(screen.queryByRole("link", { name: "Component lab" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Project item lab" })).toBeNull();
   });
