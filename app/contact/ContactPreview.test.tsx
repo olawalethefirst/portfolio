@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 const { back, push } = vi.hoisted(() => ({ back: vi.fn(), push: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ back, push }) }));
+vi.mock("@/src/contact/contact-api", () => ({ contactApi: { send: vi.fn().mockResolvedValue(undefined) } }));
 
 import { SOCIAL_DEFAULT_DESTINATIONS } from "@/src/components/contact-conversation/social-profiles";
 import { ContactPreview } from "./ContactPreview";

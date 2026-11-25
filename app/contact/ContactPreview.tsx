@@ -1,5 +1,6 @@
 "use client";
 
+import { contactApi } from "@/src/contact/contact-api";
 import { ContactConversationSection } from "@/src/components/contact-conversation";
 import { HeaderActionBar } from "@/src/components/ui/header-action-bar";
 import { SectionContainer } from "@/src/components/ui/SectionContainer";
@@ -17,6 +18,7 @@ export function ContactPreview({
         <HeaderActionBar buttonClassName="pointer-events-auto" />
       </SectionContainer>
       <ContactConversationSection
+        onSubmit={contactApi.send}
         destinations={{
           github: socialProfileHref(destinations.github),
           linkedin: socialProfileHref(destinations.linkedin),

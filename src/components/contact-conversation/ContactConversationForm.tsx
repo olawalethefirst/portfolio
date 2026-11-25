@@ -20,6 +20,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { CONTENT_LIMITS } from "@/src/config/content-limits";
 import { Button } from "@/src/components/ui/Button";
 import { Input } from "@/src/components/ui/Input";
 import { TextArea } from "@/src/components/ui/TextArea";
@@ -81,6 +82,8 @@ type Step = 0 | 1 | 2;
 type FieldErrors = Partial<
   Record<"intent" | "goal" | "name" | "email" | "submit", string>
 >;
+
+const contactLimits = CONTENT_LIMITS.contact;
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -203,7 +206,7 @@ function GoalStep({
         variant="secondary"
       >
         <Label className="text-sm font-medium">Your goal</Label>
-        <TextArea className="mt-2 h-40" maxLength={2000} ref={goalRef} />
+        <TextArea className="mt-2 h-40" maxLength={contactLimits.goal} ref={goalRef} />
         {error ? (
           <FieldError className="mt-3 text-sm font-medium text-danger">
             {error}
@@ -263,7 +266,7 @@ function ContactStep({
           <Input
             autoComplete="name"
             className="mt-2"
-            maxLength={100}
+            maxLength={contactLimits.name}
             ref={nameRef}
             startContent={<UserRound />}
           />
@@ -288,7 +291,7 @@ function ContactStep({
             autoComplete="email"
             className="mt-2"
             inputMode="email"
-            maxLength={254}
+            maxLength={contactLimits.email}
             ref={emailRef}
             startContent={<Mail />}
             type="email"
@@ -360,9 +363,9 @@ export function ContactConversationForm({ onSubmit, children }: ContactConversat
 
     const normalizedGoal = goal.trim();
     if (step === 1) {
-      if (normalizedGoal.length < 10) {
+      if (normalizedGoal.length < contactLimits.goalMin) {
         setErrors({
-          goal: "Share at least 10 characters so I have some context.",
+          goal: `Share at least ${contactLimits.goalMin} characters so I have some context.`,
         });
         return;
       }
