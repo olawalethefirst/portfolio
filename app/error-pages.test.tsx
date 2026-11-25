@@ -35,7 +35,7 @@ it("shows the segment error page and logs the error", () => {
 
 it("renders its own document with the dark default and the home link", () => {
   const html = renderToStaticMarkup(<GlobalError error={new Error("root failed")} />);
-  expect(html).toContain('<html lang="en" data-theme="chartreuse" data-mode="dark"');
+  expect(html).toContain('<html lang="en" data-theme="copper" data-mode="dark"');
   expect(html).toContain("<title>Something went wrong</title>");
   expect(html).toContain("The site hit a problem");
   expect(html).toContain('href="/"');

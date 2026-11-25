@@ -27,7 +27,7 @@ beforeEach(() => {
 });
 
 it("renders the dark default when the visitor has not chosen", async () => {
-  expect(await render()).toContain('data-theme="chartreuse" data-mode="dark"');
+  expect(await render()).toContain('data-theme="copper" data-mode="dark"');
 });
 
 it("puts the device-scheme script in the head, before the body", async () => {

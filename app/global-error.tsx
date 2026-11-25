@@ -6,6 +6,7 @@ import { useEffect } from "react";
 
 import { ErrorPage } from "@/src/components/error-page/ErrorPage";
 import { AppearanceProvider } from "@/src/theme/AppearanceProvider";
+import { DEFAULT_THEME } from "@/src/theme/theme";
 
 // Replaces the root layout, so it brings its own document and styles. Saved
 // choices come from cookies the server reads, which this boundary cannot, so
@@ -16,7 +17,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
   }, [error]);
 
   return (
-    <html lang="en" data-theme="chartreuse" data-mode="dark" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" data-theme={DEFAULT_THEME.theme} data-mode={DEFAULT_THEME.mode} className="h-full antialiased" suppressHydrationWarning>
       <head>
         <title>Something went wrong</title>
       </head>

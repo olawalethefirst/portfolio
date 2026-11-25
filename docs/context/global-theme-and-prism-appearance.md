@@ -6,7 +6,7 @@ the applied theme is expressed for every route: the CSS, the Tailwind `dark`
 variant and the Prism scene read the attributes. The root layout reads the
 `portfolio-theme` and `portfolio-mode` cookies (`parseAppearance` in
 `src/theme/appearance.ts`), renders the attributes from them (else
-`DEFAULT_THEME` from `src/theme/theme.ts`: chartreuse, dark) and seeds the
+`DEFAULT_THEME` from `src/theme/theme.ts`: copper, dark) and seeds the
 provider with the same choices, so server and client agree on first paint.
 Shells and pages must not add local theme attributes or reset selection when
 mounted.

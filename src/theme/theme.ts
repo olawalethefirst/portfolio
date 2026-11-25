@@ -8,7 +8,7 @@ export interface ActiveTheme {
 }
 
 export const DEFAULT_THEME: ActiveTheme = Object.freeze({
-  theme: "chartreuse",
+  theme: "copper",
   mode: "dark",
 });
 

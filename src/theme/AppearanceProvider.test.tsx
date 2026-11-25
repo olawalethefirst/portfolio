@@ -8,7 +8,7 @@ import type { AppearanceChoice } from "./appearance";
 beforeEach(() => {
   for (const name of ["portfolio-theme", "portfolio-mode"])
     document.cookie = `${name}=; path=/; max-age=0`;
-  document.documentElement.dataset.theme = "chartreuse";
+  document.documentElement.dataset.theme = "copper";
   document.documentElement.dataset.mode = "dark";
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -40,7 +40,7 @@ function stubDevice(initiallyLight: boolean) {
 
 it("resolves the dark default when nothing was chosen and the device has no preference", () => {
   const { result } = renderHook(() => useAppearance(), { wrapper: wrap() });
-  expect(result.current).toMatchObject({ theme: "chartreuse", mode: "dark" });
+  expect(result.current).toMatchObject({ theme: "copper", mode: "dark" });
 });
 
 it("starts from the choices the server read, per dimension", () => {
@@ -76,7 +76,7 @@ it("writes each choice to its cookie and <html>, and updates every reader", () =
     return (
       <>
         <output>{`${theme}/${mode}`}</output>
-        <button onClick={() => { setTheme("copper"); setMode("light"); }}>choose</button>
+        <button onClick={() => { setTheme("plum"); setMode("light"); }}>choose</button>
       </>
     );
   }
@@ -84,13 +84,13 @@ it("writes each choice to its cookie and <html>, and updates every reader", () =
     return <span>{useAppearance().theme}</span>;
   }
   render(<AppearanceProvider><Readers /><Other /></AppearanceProvider>);
-  expect(screen.getByText("chartreuse/dark")).toBeTruthy();
+  expect(screen.getByText("copper/dark")).toBeTruthy();
   act(() => screen.getByRole("button", { name: "choose" }).click());
-  expect(screen.getByText("copper/light")).toBeTruthy();
-  expect(screen.getByText("copper")).toBeTruthy();
-  expect(document.cookie).toContain("portfolio-theme=copper");
+  expect(screen.getByText("plum/light")).toBeTruthy();
+  expect(screen.getByText("plum")).toBeTruthy();
+  expect(document.cookie).toContain("portfolio-theme=plum");
   expect(document.cookie).toContain("portfolio-mode=light");
-  expect(document.documentElement.dataset.theme).toBe("copper");
+  expect(document.documentElement.dataset.theme).toBe("plum");
   expect(document.documentElement.dataset.mode).toBe("light");
 });
 
@@ -117,8 +117,8 @@ it("renders the seeded choices, else the defaults, in server markup", () => {
     const { theme, mode } = useAppearance();
     return <span>{`${theme}/${mode}`}</span>;
   }
-  expect(renderToString(<AppearanceProvider initial={{ theme: "copper", mode: "light" }}><Reader /></AppearanceProvider>)).toContain("copper/light");
-  expect(renderToString(<Reader />)).toContain("chartreuse/dark");
+  expect(renderToString(<AppearanceProvider initial={{ theme: "plum", mode: "light" }}><Reader /></AppearanceProvider>)).toContain("plum/light");
+  expect(renderToString(<Reader />)).toContain("copper/dark");
 });
 
 it("is read-only outside a provider", () => {

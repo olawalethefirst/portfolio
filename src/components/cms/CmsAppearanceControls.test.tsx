@@ -37,47 +37,47 @@ it("toggles mode without changing the selected tone", () => {
 
 it("shows the current tone and applies a selection without changing mode", async () => {
   renderControls({ mode: "dark" });
-  const trigger = screen.getByRole("button", { name: "Choose tone, current: Chartreuse" });
+  const trigger = screen.getByRole("button", { name: "Choose tone, current: Copper" });
   fireEvent.click(trigger);
-  const current = await screen.findByRole("option", { name: "Chartreuse" });
+  const current = await screen.findByRole("option", { name: "Copper" });
   expect(current.getAttribute("aria-selected")).toBe("true");
   expect(screen.getAllByRole("option")).toHaveLength(4);
-  fireEvent.click(screen.getByRole("option", { name: "Copper" }));
+  fireEvent.click(screen.getByRole("option", { name: "Chartreuse" }));
   await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
-  expect(document.documentElement.dataset.theme).toBe("copper");
+  expect(document.documentElement.dataset.theme).toBe("chartreuse");
   expect(document.documentElement.dataset.mode).toBe("dark");
-  expect(screen.getByRole("button", { name: "Choose tone, current: Copper" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Choose tone, current: Chartreuse" })).toBeTruthy();
 });
 
 it("dismisses with Escape and restores focus without changing the tone", async () => {
   renderControls();
-  const trigger = screen.getByRole("button", { name: "Choose tone, current: Chartreuse" });
+  const trigger = screen.getByRole("button", { name: "Choose tone, current: Copper" });
   act(() => trigger.focus());
   fireEvent.click(trigger);
   const menu = await screen.findByRole("listbox");
   fireEvent.keyDown(menu, { key: "Escape" });
   await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   await waitFor(() => expect(document.activeElement).toBe(trigger));
-  expect(document.documentElement.dataset.theme).toBe("chartreuse");
+  expect(document.documentElement.dataset.theme).toBe("copper");
 });
 
 it("lets keyboard users open, navigate, and select a tone", async () => {
   renderControls();
-  const trigger = screen.getByRole("button", { name: "Choose tone, current: Chartreuse" });
+  const trigger = screen.getByRole("button", { name: "Choose tone, current: Copper" });
   act(() => trigger.focus());
   fireEvent.keyDown(trigger, { key: "Enter" });
   fireEvent.keyUp(trigger, { key: "Enter" });
-  const chartreuse = await screen.findByRole("option", { name: "Chartreuse" });
+  const current = await screen.findByRole("option", { name: "Copper" });
   // Simulate tab entry and horizontal layout, which jsdom does not calculate.
   screen.getAllByRole("option").forEach((option, index) => {
     vi.spyOn(option, "getBoundingClientRect").mockReturnValue(new DOMRect(index * 28, 0, 24, 24));
   });
-  act(() => chartreuse.focus());
-  fireEvent.keyDown(chartreuse, { key: "ArrowRight" });
-  const copper = screen.getByRole("option", { name: "Copper" });
-  await waitFor(() => expect(document.activeElement).toBe(copper));
-  fireEvent.keyDown(copper, { key: "Enter" });
-  fireEvent.keyUp(copper, { key: "Enter" });
-  await waitFor(() => expect(document.documentElement.dataset.theme).toBe("copper"));
+  act(() => current.focus());
+  fireEvent.keyDown(current, { key: "ArrowRight" });
+  const plum = screen.getByRole("option", { name: "Plum" });
+  await waitFor(() => expect(document.activeElement).toBe(plum));
+  fireEvent.keyDown(plum, { key: "Enter" });
+  fireEvent.keyUp(plum, { key: "Enter" });
+  await waitFor(() => expect(document.documentElement.dataset.theme).toBe("plum"));
   await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
 });
