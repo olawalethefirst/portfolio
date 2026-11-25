@@ -9,7 +9,7 @@ import {
   RadioGroup,
   TextField,
 } from "@heroui/react";
-import { ArrowLeft, ArrowRight, SendHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail, SendHorizontal, UserRound } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -265,6 +265,7 @@ function ContactStep({
             className="mt-2"
             maxLength={100}
             ref={nameRef}
+            startContent={<UserRound />}
           />
           {nameError ? (
             <FieldError className="mt-2 text-sm font-medium text-danger">
@@ -289,6 +290,7 @@ function ContactStep({
             inputMode="email"
             maxLength={254}
             ref={emailRef}
+            startContent={<Mail />}
             type="email"
           />
           {emailError ? (
