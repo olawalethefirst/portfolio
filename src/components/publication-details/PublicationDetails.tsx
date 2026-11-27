@@ -52,6 +52,7 @@ export function PublicationDetails({ publication }: PublicationDetailsProps) {
           alt={publication.cover.alt}
           className="object-cover"
           fill
+          preload
           sizes="100vw"
           src={publication.cover.src}
         />
