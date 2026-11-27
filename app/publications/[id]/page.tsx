@@ -41,10 +41,14 @@ export default async function PublicationPage({
 }) {
   await connection();
   const { id } = await params;
-  const published = await loadPublished(id);
+  // Independent reads run together; comments are discarded when nothing is published.
+  const [published, comments] = await Promise.all([
+    loadPublished(id),
+    listPublicationComments(id),
+  ]);
   if (!published) notFound();
   // Initial comments are server-rendered; posting and refresh use the public API.
-  const threads = toCommentThreads(await listPublicationComments(id));
+  const threads = toCommentThreads(comments);
 
   return (
     <LabThemeShell>

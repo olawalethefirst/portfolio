@@ -92,15 +92,16 @@ it("server-renders existing comments as threads with replies", async () => {
   expect(screen.getByText("A reply.")).toBeTruthy();
 });
 
-it("does not read comments for an unpublished publication", async () => {
-  vi.mocked(listPublicationComments).mockClear();
+it("does not render comments for an unpublished publication", async () => {
+  vi.mocked(listPublicationComments).mockResolvedValue([
+    { id: "c1", publicationId: "publication-1", parentId: null, name: "Ada", bodyMarkdown: "Hidden.", createdAt: "2026-05-01T10:00:00.000Z" },
+  ]);
   vi.mocked(readPublication).mockResolvedValue({
     id: "publication-1",
     draft: published,
     published: null,
   });
   await expect(PublicationPage({ params })).rejects.toThrow("NOT_FOUND");
-  expect(listPublicationComments).not.toHaveBeenCalled();
 });
 
 it("denies access when the publication has no published snapshot", async () => {
