@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { AppearanceProvider } from "@/src/theme/AppearanceProvider";
 import { MODE_INIT_SCRIPT, parseAppearance } from "@/src/theme/appearance";
 import { DEFAULT_THEME } from "@/src/theme/theme";
+import { ThemeColorSync } from "@/src/theme/ThemeColorSync";
 import { ToastProvider } from "@/src/components/ui/ToastProvider";
 
 const geistSans = Geist({
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <AppearanceProvider initial={choice}>
+          <ThemeColorSync />
           <ToastProvider />
           {children}
         </AppearanceProvider>

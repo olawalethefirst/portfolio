@@ -44,7 +44,8 @@
 }
 
 body {
-  background: var(--background);
+  /* Safari on iOS 26 tints its status bar from this, not from theme-color. */
+  background: var(--surface);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
