@@ -38,6 +38,8 @@ export interface PrismStageProps {
   homeFrame?: PrismHomeFrame;
   centersDuringDiscovery?: boolean;
   allowsCameraZoom?: boolean;
+  /** Stops continuous rendering while the stage is not visible. */
+  paused?: boolean;
   onInteractionStart?: () => void;
   className?: string;
 }
@@ -48,6 +50,10 @@ export interface PrismStageHandle {
 }
 
 const DEFAULT_CAMERA_DISTANCE = 3;
+
+// Touch devices have the densest screens and the weakest GPUs, so they render fewer pixels.
+const MAX_PIXEL_RATIO =
+  typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches ? 1.5 : 2;
 
 interface PrismHomeCameraProps {
   centersDuringDiscovery: boolean;
@@ -170,6 +176,7 @@ export const PrismStage = forwardRef<PrismStageHandle, PrismStageProps>(
       homeFrame,
       centersDuringDiscovery = false,
       allowsCameraZoom = true,
+      paused = false,
       onInteractionStart,
       className = "",
     },
@@ -230,7 +237,8 @@ export const PrismStage = forwardRef<PrismStageHandle, PrismStageProps>(
           // touch-action: none here, trapping vertical swipes. Rotation is horizontal
           // only, so the page keeps vertical panning.
           className="size-full touch-pan-y!"
-          dpr={[1, 2]}
+          dpr={[1, MAX_PIXEL_RATIO]}
+          frameloop={paused ? "demand" : "always"}
           fallback={
             <p className="m-0 grid size-full place-items-center text-foreground">
               This prism requires WebGL.

@@ -14,6 +14,7 @@ export interface PrismProps {
   homeFrame?: PrismHomeFrame;
   centersDuringDiscovery?: boolean;
   allowsCameraZoom?: boolean;
+  paused?: boolean;
   onInteractionStart?: () => void;
   className?: string;
 }
@@ -21,7 +22,7 @@ export interface PrismProps {
 export type PrismHandle = PrismStageHandle;
 
 export const Prism = forwardRef<PrismHandle, PrismProps>(function Prism(
-  { state, homeFrame, centersDuringDiscovery, allowsCameraZoom, onInteractionStart, className },
+  { state, homeFrame, centersDuringDiscovery, allowsCameraZoom, paused, onInteractionStart, className },
   ref,
 ) {
   return (
@@ -29,6 +30,7 @@ export const Prism = forwardRef<PrismHandle, PrismProps>(function Prism(
       ref={ref}
       className={className}
       allowsCameraZoom={allowsCameraZoom}
+      paused={paused}
       homeFrame={homeFrame}
       centersDuringDiscovery={centersDuringDiscovery}
       onInteractionStart={onInteractionStart}

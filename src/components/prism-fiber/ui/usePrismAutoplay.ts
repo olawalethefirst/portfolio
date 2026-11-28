@@ -11,13 +11,20 @@ import {
 
 const AUTOPLAY_DURATION_SECONDS = 6;
 
-export function usePrismAutoplay(initialState: PrismState = PRISM_INITIAL_STATE) {
+/**
+ * `suspended` holds the cycle while the hero is not on screen, so the visitor
+ * sees a full cycle on return instead of a stage that changed unseen.
+ */
+export function usePrismAutoplay(
+  initialState: PrismState = PRISM_INITIAL_STATE,
+  suspended = false,
+) {
   const [state, setState] = useState<PrismState>(initialState);
   const [isAutoplayRequested, setIsAutoplayRequested] = useState(true);
   const autoplayProgress = useMotionValue(0);
   const shouldReduceMotion = useReducedMotion();
   const canAutoplay = !shouldReduceMotion;
-  const isAutoplayRunning = isAutoplayRequested && canAutoplay;
+  const isAutoplayRunning = isAutoplayRequested && canAutoplay && !suspended;
 
   useEffect(() => {
     if (!isAutoplayRunning) {

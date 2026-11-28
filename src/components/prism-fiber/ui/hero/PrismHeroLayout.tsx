@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { BriefcaseBusiness, Mail } from "lucide-react";
 
 import { HeroControlPanel } from "../../../ui/hero-control-panel";
@@ -32,6 +32,7 @@ export type PrismHeroLayoutProps =
 
 export interface PrismHeroLayoutHandle {
   setDiscoveryProgress(progress: number): void;
+  setPaused(paused: boolean): void;
 }
 
 export const PrismHeroLayout = forwardRef<
@@ -44,6 +45,7 @@ export const PrismHeroLayout = forwardRef<
   const initialStage = preview ? props.initialStage ?? PRISM_INITIAL_STATE : PRISM_INITIAL_STATE;
   const onStageChange = preview ? props.onStageChange : undefined;
   const prismRef = useRef<PrismHandle>(null);
+  const [paused, setPaused] = useState(false);
   const {
     bottomBoundaryRef,
     canvasRef,
@@ -61,7 +63,7 @@ export const PrismHeroLayout = forwardRef<
     selectState,
     state,
     toggleAutoplay,
-  } = usePrismAutoplay(initialStage);
+  } = usePrismAutoplay(initialStage, paused);
   useEffect(() => onStageChange?.(state), [onStageChange, state]);
   const stage = content.stages[state];
 
@@ -69,6 +71,7 @@ export const PrismHeroLayout = forwardRef<
     setDiscoveryProgress(progress) {
       prismRef.current?.setDiscoveryProgress(progress);
     },
+    setPaused,
   }));
 
   return (
@@ -83,6 +86,7 @@ export const PrismHeroLayout = forwardRef<
         <Prism
           ref={prismRef}
           allowsCameraZoom={allowsCameraZoom}
+          paused={paused}
           className="absolute inset-0"
           homeFrame={homeFrame}
           centersDuringDiscovery={centersDuringDiscovery}

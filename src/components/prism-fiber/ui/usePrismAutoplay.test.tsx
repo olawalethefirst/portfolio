@@ -76,6 +76,23 @@ describe("usePrismAutoplay", () => {
     expect(playback.stop).toHaveBeenCalled();
   });
 
+  it("holds the cycle while suspended and restarts it on return", () => {
+    const { result, rerender } = renderHook(
+      ({ suspended }) => usePrismAutoplay(undefined, suspended),
+      { initialProps: { suspended: false } },
+    );
+    expect(result.current.isAutoplayRunning).toBe(true);
+
+    playback.animate.mockClear();
+    rerender({ suspended: true });
+    expect(result.current.isAutoplayRunning).toBe(false);
+    expect(playback.animate).not.toHaveBeenCalled();
+
+    rerender({ suspended: false });
+    expect(result.current.isAutoplayRunning).toBe(true);
+    expect(playback.animate).toHaveBeenCalledTimes(1);
+  });
+
   it("presents a stable non-running state when reduced motion is preferred", () => {
     playback.setReducedMotion(true);
 

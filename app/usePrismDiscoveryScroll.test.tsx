@@ -12,6 +12,7 @@ vi.mock("motion/react", () => ({
 
 import {
   calculatePrismDiscoveryProgress,
+  isPrismHeroCovered,
   usePrismDiscoveryScroll,
 } from "./usePrismDiscoveryScroll";
 
@@ -34,6 +35,14 @@ describe("calculatePrismDiscoveryProgress", () => {
 
   it("returns the home view when viewport geometry is unavailable", () => {
     expect(calculatePrismDiscoveryProgress(600, 200, 0)).toBe(0);
+  });
+});
+
+describe("isPrismHeroCovered", () => {
+  it("is true once the two-viewport runway has scrolled past", () => {
+    expect(isPrismHeroCovered(1000, 200, 800)).toBe(false);
+    expect(isPrismHeroCovered(1800, 200, 800)).toBe(true);
+    expect(isPrismHeroCovered(900, 200, 0)).toBe(false);
   });
 });
 
@@ -71,6 +80,35 @@ describe("usePrismDiscoveryScroll", () => {
     window.scrollY = 1200;
     act(() => window.dispatchEvent(new Event("scroll")));
     expect(setDiscoveryProgress).toHaveBeenLastCalledWith(1);
+  });
+
+  it("pauses the Prism only when the covered state changes", () => {
+    const setPaused = vi.fn();
+    const prismRef = createRef<PrismDiscoveryTarget>();
+    prismRef.current = { setDiscoveryProgress: vi.fn(), setPaused };
+
+    const { getByTestId } = render(<ScrollHarness prismRef={prismRef} />);
+    vi.spyOn(getByTestId("scroll-origin"), "getBoundingClientRect").mockReturnValue(
+      { top: 0 } as DOMRect,
+    );
+    act(() => window.dispatchEvent(new Event("resize")));
+    expect(setPaused).toHaveBeenLastCalledWith(false);
+    setPaused.mockClear();
+
+    window.scrollY = 600;
+    act(() => window.dispatchEvent(new Event("scroll")));
+    expect(setPaused).not.toHaveBeenCalled();
+
+    window.scrollY = 1800;
+    act(() => window.dispatchEvent(new Event("scroll")));
+    window.scrollY = 2400;
+    act(() => window.dispatchEvent(new Event("scroll")));
+    expect(setPaused).toHaveBeenCalledTimes(1);
+    expect(setPaused).toHaveBeenLastCalledWith(true);
+
+    window.scrollY = 600;
+    act(() => window.dispatchEvent(new Event("scroll")));
+    expect(setPaused).toHaveBeenLastCalledWith(false);
   });
 
   it("holds the home view while reduced motion is active", () => {
