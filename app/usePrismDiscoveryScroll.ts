@@ -5,6 +5,23 @@ import { useEffect, useRef, type RefObject } from "react";
 
 export interface PrismDiscoveryTarget {
   setDiscoveryProgress(progress: number): void;
+  setPaused?(paused: boolean): void;
+}
+
+// The sticky hero runway is two viewports tall; past it the glass panel covers the hero.
+const HERO_COVERED_AFTER_VIEWPORTS = 2;
+
+export function isPrismHeroCovered(
+  scrollPosition: number,
+  originPosition: number,
+  viewportHeight: number,
+) {
+  if (!Number.isFinite(viewportHeight) || viewportHeight <= 0) return false;
+
+  return (
+    scrollPosition - originPosition >=
+    viewportHeight * HERO_COVERED_AFTER_VIEWPORTS
+  );
 }
 
 export function calculatePrismDiscoveryProgress(
@@ -29,6 +46,7 @@ export function usePrismDiscoveryScroll(
     const origin = originRef.current;
     if (!origin) return;
 
+    let wasCovered: boolean | undefined;
     const updateProgress = () => {
       const progress = shouldReduceMotion
         ? 0
@@ -39,6 +57,16 @@ export function usePrismDiscoveryScroll(
           );
 
       prismRef.current?.setDiscoveryProgress(progress);
+
+      const covered = isPrismHeroCovered(
+        window.scrollY,
+        originPositionRef.current,
+        window.innerHeight,
+      );
+      if (covered !== wasCovered) {
+        wasCovered = covered;
+        prismRef.current?.setPaused?.(covered);
+      }
     };
     const measureOrigin = () => {
       originPositionRef.current =

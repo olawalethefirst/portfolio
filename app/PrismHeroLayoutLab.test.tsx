@@ -53,7 +53,7 @@ vi.mock("motion/react", async (importOriginal) => {
 vi.mock("@/src/components/prism-fiber/ui/hero/PrismHeroLayout", () => ({
   PrismHeroLayout: forwardRef<PrismHeroLayoutHandle, PrismHeroLayoutProps>(
     function PrismHeroLayoutMock({ allowsCameraZoom, content }, ref) {
-      useImperativeHandle(ref, () => ({ setDiscoveryProgress: vi.fn() }));
+      useImperativeHandle(ref, () => ({ setDiscoveryProgress: vi.fn(), setPaused: vi.fn() }));
 
       return (
         <div

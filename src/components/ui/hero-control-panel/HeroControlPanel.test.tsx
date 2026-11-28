@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { motionValue } from "motion/react";
+import { Profiler } from "react";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { HeroControlPanel } from "./HeroControlPanel";
@@ -106,12 +107,33 @@ describe("HeroControlPanel", () => {
     const value = () =>
       screen.getByRole("progressbar", { name: "Autoplay progress" }).getAttribute("aria-valuenow");
 
-    it("shows the motion value while autoplay runs and follows its changes", () => {
+    const fill = () =>
+      screen.getByRole("progressbar", { name: "Autoplay progress" }).querySelector<HTMLElement>(
+        '[data-slot="progress-bar-fill"]',
+      )!;
+    const scale = () => Number(/scaleX\(([\d.]+)\)/.exec(fill().style.transform)?.[1] ?? NaN);
+
+    it("announces progress in coarse steps and draws the exact value on the fill", async () => {
       const progress = motionValue(42);
       render(panel(progress, true));
-      expect(value()).toBe("42");
+      expect(value()).toBe("40");
+      await waitFor(() => expect(scale()).toBeCloseTo(0.42));
       act(() => progress.set(77));
-      expect(value()).toBe("77");
+      expect(value()).toBe("70");
+      await waitFor(() => expect(scale()).toBeCloseTo(0.77));
+    });
+
+    it("re-renders only when the announced step changes", () => {
+      const progress = motionValue(41);
+      const commits = vi.fn();
+      render(<Profiler id="panel" onRender={commits}>{panel(progress, true)}</Profiler>);
+      commits.mockClear();
+      act(() => progress.set(44));
+      act(() => progress.set(48));
+      expect(commits).not.toHaveBeenCalled();
+      act(() => progress.set(52));
+      expect(commits).toHaveBeenCalled();
+      expect(value()).toBe("50");
     });
 
     it("shows no progress while autoplay is stopped, then resumes from the live value", () => {
