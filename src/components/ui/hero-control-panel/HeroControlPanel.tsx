@@ -34,20 +34,25 @@ function isPrismState(value: string): value is PrismState {
   return PRISM_STATES.some((state) => state === value);
 }
 
+// Assistive tech needs the value only in coarse steps; the fill draws the exact one.
+const announcedStep = (progress: number) => Math.floor(progress / 10) * 10;
+
 function MotionProgress({
   autoplayProgress,
   isAutoplayRunning,
 }: MotionProgressProps) {
-  const [progress, setProgress] = useState(() => autoplayProgress.get());
-  useMotionValueEvent(autoplayProgress, "change", setProgress);
+  const [announced, setAnnounced] = useState(() => announcedStep(autoplayProgress.get()));
+  // Same-value updates bail out, so React re-renders only when the step changes.
+  useMotionValueEvent(autoplayProgress, "change", (progress) => setAnnounced(announcedStep(progress)));
 
   return (
     <Progress
       aria-label="Autoplay progress"
+      fillProgress={isAutoplayRunning ? autoplayProgress : undefined}
       maxValue={100}
       minValue={0}
       size="xs"
-      value={isAutoplayRunning ? progress : 0}
+      value={isAutoplayRunning ? announced : 0}
       className="-translate-y-0.5"
     />
   );
