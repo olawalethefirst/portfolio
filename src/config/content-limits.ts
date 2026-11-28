@@ -10,11 +10,23 @@ export const CONTENT_LIMITS = {
     summary: 92,
     what: 228,
     how: 294,
+    tagLength: 16,
+    tagCount: 6,
   },
   publication: {
     title: 40,
     summary: 112,
     tagLength: 16,
     tagCount: 3,
+  },
+  comment: {
+    name: 80,
+    body: 5000,
+  },
+  contact: {
+    name: 100,
+    email: 254,
+    goal: 2000,
+    goalMin: 10,
   },
 } as const;

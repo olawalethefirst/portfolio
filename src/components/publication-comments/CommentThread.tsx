@@ -17,7 +17,7 @@ export interface CommentThreadData extends CommentEntry {
 }
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
-  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Lagos",
 });
 
 function CommentItem({ comment, onReply }: {

@@ -9,6 +9,34 @@ This directory stores durable knowledge that future contributors cannot reliably
 
 ## Current subsystem context
 
+- [`context/projects-api.md`](context/projects-api.md): owner-only Project
+  collection/detail reads, snapshot separation, ordering, protected deletion and safe errors.
+
+- [`context/seo-api.md`](context/seo-api.md): public SEO reads and owner-only writes, persistent UUIDs and exact-path lookup, shared domain validation
+  and default/override resource projection.
+
+- [`context/social-api.md`](context/social-api.md): public Social reads and protected saves,
+  URL validation, singleton persistence, Contact editor reconciliation and public server reads.
+
+- [`context/about-api.md`](context/about-api.md): public About reads and protected saves,
+  singleton persistence, validation, editor reconciliation and request-time public output.
+
+- [`context/hero-api.md`](context/hero-api.md): public Hero reads and protected saves,
+  validation, persistence boundaries, and database permission requirements.
+
+- [`contracts/api-layer-boundaries.md`](contracts/api-layer-boundaries.md):
+  endpoint, service, database and shared-utility ownership.
+
+- [`contracts/api-requests-and-responses.md`](contracts/api-requests-and-responses.md):
+  JSON request bodies, success responses, HTTP statuses and client ownership.
+
+- [`contracts/api-errors.md`](contracts/api-errors.md): JSON API error envelope,
+  request-field pointers and client-owned form feedback mapping.
+
+- [`contracts/app-api-foundation.md`](contracts/app-api-foundation.md): agreed
+  endpoint inventory, content lifecycle, media association and TanStack Query
+  boundaries. Additional persistence mechanisms require explicit design.
+
 - [`context/publication-writing.md`](context/publication-writing.md): dedicated
   article workspace, formatting and image insertion, draft lifecycle, and shared
   article preview rendering.
@@ -21,7 +49,11 @@ This directory stores durable knowledge that future contributors cannot reliably
 
 - [`context/cms-local-drafts.md`](context/cms-local-drafts.md): automatic browser
   draft recovery, shared integration, storage lifecycle, persistence boundaries,
-  and the deferred API reconciliation contract.
+  and shared server-backed reconciliation.
+
+- [`context/cms-draft-reconciliation-spec.md`](context/cms-draft-reconciliation-spec.md):
+  server-first forms, field-level draft selection, successful-save cleanup, and
+  acceptance criteria for shared reconciliation.
 
 - [`context/cms-ui-spec.md`](context/cms-ui-spec.md): proposed CMS UI screens,
   reusable public previews, editing states, scope and acceptance contract.
@@ -32,6 +64,12 @@ This directory stores durable knowledge that future contributors cannot reliably
 
 - [`context/cms-homepage-text-limits.md`](context/cms-homepage-text-limits.md):
   approved initial Hero, Project and Publication homepage text budgets and migration enforcement.
+
+- [`context/media-upload-picker-spec.md`](context/media-upload-picker-spec.md): reusable
+  upload hook, existing image-field pairing and explicit Retry for 07.02.
+
+- [`context/media-upload-api.md`](context/media-upload-api.md): owner-only
+  upload permission contract, signing boundary and verification for 07.01.
 
 - [`contracts/cms-content-schema.md`](contracts/cms-content-schema.md): current
   CMS fields, validation and lifecycle requirements, with database-design
@@ -93,3 +131,6 @@ is retained with the vendored paths in `src/components/contact-conversation/soci
 Google sign-in artwork in `public/brand/google-signin.png` comes from Google's
 [official sign-in asset bundle](https://developers.google.com/static/identity/images/signin-assets.zip).
 Its use is subject to [Google's identity branding guidelines](https://developers.google.com/identity/branding-guidelines).
+
+- [`context/error-pages.md`](context/error-pages.md): shared error and not-found
+  page, per-page messages, and why `global-error` follows the device.

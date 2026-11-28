@@ -62,3 +62,10 @@ body {
     -webkit-text-fill-color: currentColor;
   }
 }
+
+/* Smooth in-page jumps (menu section links) unless the visitor prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

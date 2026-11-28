@@ -1,18 +1,35 @@
 # Global theme and Prism appearance
 
-`html[data-theme][data-mode]` owns the applied theme for every route. The root
-layout emits the `DEFAULT_THEME` from `src/theme/theme.ts` during server render.
+The visitor's explicit theme and mode choices live in `AppearanceProvider`
+(`src/theme/AppearanceProvider.tsx`), and `html[data-theme][data-mode]` is where
+the applied theme is expressed for every route: the CSS, the Tailwind `dark`
+variant and the Prism scene read the attributes. The root layout reads the
+`portfolio-theme` and `portfolio-mode` cookies (`parseAppearance` in
+`src/theme/appearance.ts`), renders the attributes from them (else
+`DEFAULT_THEME` from `src/theme/theme.ts`: copper, dark) and seeds the
+provider with the same choices, so server and client agree on first paint.
 Shells and pages must not add local theme attributes or reset selection when
-mounted. A selection survives client navigation; a reload returns to the global
-default. Persistence and system-mode selection are not currently implemented.
+mounted.
 
-`setGlobalTheme()` and `setGlobalMode()` in `src/theme/active-theme.ts` validate
-inputs, update the requested HTML attribute, and notify subscribers immediately.
-`useActiveTheme()` also observes direct attribute mutations with one shared
-MutationObserver. Its cached snapshots support React's `useSyncExternalStore`,
-including a stable server default, late subscribers, and cleanup when the final
-subscriber leaves. Missing or invalid attributes fall back per dimension to the
-default without changing the DOM during rendering.
+Mode follows the device until the visitor chooses one. The server cannot know the
+device scheme, so it renders the dark default and a blocking inline script in
+`<head>` (`MODE_INIT_SCRIPT`) switches `data-mode` to light before first paint
+when there is no valid saved mode and the device prefers a light scheme.
+`<html>` carries `suppressHydrationWarning` for that one attribute. With no
+explicit mode the provider keeps following the device (a
+`prefers-color-scheme: light` listener); an explicit choice from the toggle
+writes the cookie and stops following. The detected device value is never
+stored, so a device change still applies to visitors who never chose. A saved
+choice is rendered by the server and the script does nothing.
+
+`useAppearance()` returns the applied `theme` and `mode` with `setTheme` and
+`setMode`. The setters write the cookie and update provider state; a layout
+effect applies the applied values to `<html>` on every change and remount, which
+also repairs the attributes after React Strict Mode's development remount clears
+them. Outside a provider (isolated renders) the hook returns the defaults with
+no-op setters. Direct edits to the attributes are not observed: change
+appearance through the setters. The 3D `<Canvas>` receives the context through
+`@react-three/fiber`'s context bridge.
 
 Palette values remain in `src/styles/design-tokens.css`. Selectors are scoped to
 HTML, and the Tailwind `dark` variant uses `html[data-mode="dark"]` explicitly
@@ -98,7 +115,7 @@ visible labels. Panel padding is 4 px.
 `useThemeAccents` resolves the existing CSS palette into the hex values required
 by the picker, and `themeForAccent` maps selections back to theme names.
 Palette reading mounts only while the popover is open. Choosing a swatch calls
-`setGlobalTheme`, applies immediately, and closes the popover. HeroUI handles
+`setTheme`, applies immediately, and closes the popover. HeroUI handles
 Escape/outside dismissal and focus restoration.
 Changing mode preserves the selected tone, and changing tone preserves mode.
 The controls retain the global navigation/reload behavior above and are hidden

@@ -7,16 +7,13 @@ import { NavigationPanel } from "@/src/components/ui/navigation-panel";
 
 import { themeForAccent, themes, useThemeAccents } from "./theme-accents";
 import type { ThemeName } from "@/src/theme/theme";
-import {
-  setGlobalMode,
-  setGlobalTheme,
-  useActiveTheme,
-} from "@/src/theme/active-theme";
+import { useAppearance } from "@/src/theme/AppearanceProvider";
 
 const navigationItems = [
-  { href: "/", label: "Home" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#publications", label: "Publications" },
+  { href: "/#about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/publication-details-lab", label: "Publication details lab" },
 ] as const;
 
 function formatThemeLabel(theme: ThemeName) {
@@ -28,7 +25,12 @@ export interface LabThemeShellProps {
 }
 
 export function LabThemeShell({ children }: LabThemeShellProps) {
-  const { theme: selectedTheme, mode: selectedMode } = useActiveTheme();
+  const {
+    theme: selectedTheme,
+    mode: selectedMode,
+    setMode,
+    setTheme,
+  } = useAppearance();
   const [fontScale, setFontScale] = useState(1);
   const accents = useThemeAccents();
 
@@ -49,13 +51,13 @@ export function LabThemeShell({ children }: LabThemeShellProps) {
       fontScale={fontScale}
       navigationItems={navigationItems}
       onFontScaleChange={setFontScale}
-      onModeChange={setGlobalMode}
+      onModeChange={setMode}
       onThemeColorChange={(color) => {
         if (!accents) return;
 
         const theme = themeForAccent(accents, color);
 
-        if (theme) setGlobalTheme(theme);
+        if (theme) setTheme(theme);
       }}
       selectedMode={selectedMode}
       selectedThemeColor={accents?.[selectedTheme]}
@@ -67,9 +69,7 @@ export function LabThemeShell({ children }: LabThemeShellProps) {
   );
 
   return (
-    <div
-      className="min-h-screen bg-background font-sans text-foreground"
-    >
+    <div className="min-h-screen bg-background font-sans text-foreground">
       {hasCustomNavigationPlacement ? (
         children(navigation)
       ) : (

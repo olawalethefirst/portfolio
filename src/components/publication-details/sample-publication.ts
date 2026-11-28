@@ -91,6 +91,7 @@ export const samplePublication = {
   },
   publishedAt: "2026-09-18",
   readingTimeMinutes: 8,
+  summary:
+    "A practical framework for making complex product decisions legible, accountable, and easier for teams to trust.",
   tags: ["Product strategy", "Systems thinking", "Research"],
-  title: "Designing for trust in invisible systems",
 } satisfies PublicationDetailsData;

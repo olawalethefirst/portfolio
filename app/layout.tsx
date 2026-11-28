@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { cookies } from "next/headers";
+import { AppearanceProvider } from "@/src/theme/AppearanceProvider";
+import { MODE_INIT_SCRIPT, parseAppearance } from "@/src/theme/appearance";
 import { DEFAULT_THEME } from "@/src/theme/theme";
+import { ToastProvider } from "@/src/components/ui/ToastProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,15 +22,31 @@ export const metadata: Metadata = {
   description: "Interactive portfolio and publication previews.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // The visitor's explicit choices; the same values seed the client store and
+  // render the <html> attributes, so server and client agree on first paint.
+  const cookieStore = await cookies();
+  const choice = parseAppearance((name) => cookieStore.get(name)?.value);
   return (
     <html
       lang="en"
-      data-theme={DEFAULT_THEME.theme}
-      data-mode={DEFAULT_THEME.mode}
+      data-theme={choice.theme ?? DEFAULT_THEME.theme}
+      data-mode={choice.mode ?? DEFAULT_THEME.mode}
+      // Next.js keeps route transitions instant while in-page jumps scroll smoothly.
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // The head script may switch data-mode to the device's scheme before hydration.
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MODE_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col">
+        <AppearanceProvider initial={choice}>
+          <ToastProvider />
+          {children}
+        </AppearanceProvider>
+      </body>
     </html>
   );
 }

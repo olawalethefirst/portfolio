@@ -1,7 +1,9 @@
 "use client";
 
 import { Menu, Settings2 } from "lucide-react";
-import type { Ref } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { MouseEvent, Ref } from "react";
 
 import { Button } from "../Button";
 import { BrandMark } from "../BrandMark";
@@ -28,6 +30,18 @@ export interface NavPillProps {
  */
 const iconButtonClassName = "border-muted/50";
 
+/**
+ * A link to `/` does nothing on the home page, so there the logo scrolls to the
+ * top instead (smooth unless the visitor prefers reduced motion) and drops any
+ * section hash. Modified clicks keep their browser behavior.
+ */
+function scrollHomeToTop(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+  window.history.replaceState(null, "", "/");
+}
+
 export function NavPill({
   onMenuPress,
   onSettingsPress,
@@ -39,6 +53,8 @@ export function NavPill({
   isExpanded = false,
   className,
 }: NavPillProps) {
+  const isHome = usePathname() === "/";
+
   return (
     <Surface
       className={cn("flex min-h-[var(--navigation-pill-height)] items-center gap-2 rounded-full p-2", className)}
@@ -58,7 +74,14 @@ export function NavPill({
       >
         <Menu aria-hidden="true" />
       </Button>
-      <BrandMark />
+      <Link
+        aria-label="Home"
+        className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        href="/"
+        onClick={isHome ? scrollHomeToTop : undefined}
+      >
+        <BrandMark />
+      </Link>
       <Button
         ref={settingsButtonRef}
         aria-controls={panelId}

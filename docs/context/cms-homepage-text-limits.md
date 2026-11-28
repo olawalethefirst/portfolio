@@ -42,6 +42,8 @@ shared counting-policy change. Database integration remains deferred.
 | Project | `summary` | 92 | Relay summary |
 | Project | `what` | 228 | Field Notes What popover |
 | Project | `how` | 294 | Field Notes How popover |
+| Project | each parsed tag | 16 | Same budget as Publication tags |
+| Project | parsed tag count | 6 | Wraps in the project header |
 | Publication | `title` | 40 | Longest current card titles |
 | Publication | `summary` | 112 | Productive constraints summary |
 | Publication | each parsed tag | 16 | Product strategy / Systems thinking |
@@ -67,8 +69,8 @@ surface. Apply tag limits to the existing parsed tags, not the comma-separated
   through the migration's blur/correction/submit behavior. Never silently truncate
   text or prevent typing/pasting over-limit drafts through input `maxLength`.
 - Publication `bodyMarkdown` (actual detail content) is excluded. No new homepage
-  length limits apply to URLs, image sources/alternative text, dates, platform or
-  publication-kind enums, About, Contact or SEO. Existing rules still apply.
+  length limits apply to URLs, image sources/alternative text, dates, platform
+  enums, About, Contact or SEO. Existing rules still apply.
 - During implementation, verify exact-limit acceptance and one-over rejection,
   retained over-limit drafts, correction feedback and provider enforcement.
 

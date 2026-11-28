@@ -3,9 +3,13 @@ import { CONTENT_LIMITS } from "@/src/config/content-limits";
 
 const limits = CONTENT_LIMITS.publication;
 export const publicationDraftSchema = z.object({
-  title: z.string(), summary: z.string(), kind: z.enum(["local", "external"]),
-  bodyMarkdown: z.string(), externalUrl: z.string(), coverSrc: z.string(),
-  coverAlt: z.string(), tagsText: z.string(), publishedOn: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  bodyMarkdown: z.string(),
+  coverSrc: z.string(),
+  coverAlt: z.string(),
+  tagsText: z.string(),
+  publishedOn: z.string(),
 });
 export type PublicationDraft = z.infer<typeof publicationDraftSchema>;
 
@@ -13,6 +17,14 @@ export interface PublicationRecord {
   id: string;
   draft: PublicationDraft;
   published: PublicationDraft | null;
+}
+export const publicationRecordSchema = z.object({
+  id: z.uuid(),
+  draft: publicationDraftSchema,
+  published: publicationDraftSchema.nullable(),
+});
+export interface PublishedPublication extends PublicationDraft {
+  id: string;
 }
 
 export type PublicationAction = "save" | "publish" | "unpublish";
@@ -22,9 +34,7 @@ export function emptyPublication(): PublicationDraft {
   return {
     title: "",
     summary: "",
-    kind: "local",
     bodyMarkdown: "",
-    externalUrl: "",
     coverSrc: "",
     coverAlt: "",
     tagsText: "",
@@ -58,6 +68,13 @@ export function applyPublicationAction(
   };
 }
 
+export function readingTimeMinutes(bodyMarkdown: string): number {
+  return Math.max(
+    1,
+    Math.ceil(bodyMarkdown.trim().split(/\s+/).filter(Boolean).length / 200),
+  );
+}
+
 export function publicationTags(text: string) {
   const seen = new Set<string>();
   return text
@@ -87,31 +104,65 @@ export function httpsUrl(value: string) {
 }
 
 export function createPublicationPublishSchema(today: string) {
-  return publicationDraftSchema.extend({
-    title: z.string().refine((value) => Boolean(value.trim()), "Add a title before publishing.")
-      .max(limits.title, `Use ${limits.title} characters or fewer.`),
-    summary: z.string().refine((value) => Boolean(value.trim()), "Add a summary before publishing.")
-      .max(limits.summary, `Use ${limits.summary} characters or fewer.`),
-  }).superRefine((value, context) => {
-    const issue = (field: keyof PublicationDraft, message: string) => context.addIssue({ code: "custom", path: [field], message });
-    if (value.kind === "local" && !value.bodyMarkdown.trim()) issue("bodyMarkdown", "Write your article before publishing.");
-    if (value.kind === "external" && !httpsUrl(value.externalUrl)) issue("externalUrl", "Enter a complete HTTPS destination.");
-    const tags = publicationTags(value.tagsText);
-    if (tags.some((tag) => tag.length > limits.tagLength)) issue("tagsText", `Use ${limits.tagLength} characters or fewer per tag.`);
-    if (tags.length > limits.tagCount) issue("tagsText", `Use ${limits.tagCount} tags or fewer.`);
-    if (!value.coverSrc) issue("coverSrc", "Choose a cover image.");
-    if (!value.coverAlt.trim()) issue("coverAlt", "Describe the cover.");
-    if (!validDate(value.publishedOn)) issue("publishedOn", "Choose a valid publication date.");
-    else if (value.publishedOn > today) issue("publishedOn", "Scheduling is not supported. Choose today or an earlier date.");
-  });
+  return publicationDraftSchema
+    .extend({
+      title: z
+        .string()
+        .refine(
+          (value) => Boolean(value.trim()),
+          "Add a title before publishing.",
+        )
+        .max(limits.title, `Use ${limits.title} characters or fewer.`),
+      summary: z
+        .string()
+        .refine(
+          (value) => Boolean(value.trim()),
+          "Add a summary before publishing.",
+        )
+        .max(limits.summary, `Use ${limits.summary} characters or fewer.`),
+    })
+    .superRefine((value, context) => {
+      const issue = (field: keyof PublicationDraft, message: string) =>
+        context.addIssue({ code: "custom", path: [field], message });
+      if (!value.bodyMarkdown.trim())
+        issue("bodyMarkdown", "Write your article before publishing.");
+      const tags = publicationTags(value.tagsText);
+      if (tags.some((tag) => tag.length > limits.tagLength))
+        issue(
+          "tagsText",
+          `Use ${limits.tagLength} characters or fewer per tag.`,
+        );
+      if (tags.length > limits.tagCount)
+        issue("tagsText", `Use ${limits.tagCount} tags or fewer.`);
+      if (!value.coverSrc) issue("coverSrc", "Choose a cover image.");
+      if (!value.coverAlt.trim()) issue("coverAlt", "Describe the cover.");
+      if (!validDate(value.publishedOn))
+        issue("publishedOn", "Choose a valid publication date.");
+      else if (value.publishedOn > today)
+        issue(
+          "publishedOn",
+          "Scheduling is not supported. Choose today or an earlier date.",
+        );
+    });
 }
 
-export function validatePublication(value: PublicationDraft, today: string): PublicationErrors {
+export function validatePublication(
+  value: PublicationDraft,
+  today: string,
+): PublicationErrors {
   const result = createPublicationPublishSchema(today).safeParse(value);
   if (result.success) return {};
   const { fieldErrors } = z.flattenError(result.error);
   const errors: PublicationErrors = {};
-  for (const field of ["title", "summary", "bodyMarkdown", "externalUrl", "tagsText", "coverSrc", "coverAlt", "publishedOn", "kind"] as const) {
+  for (const field of [
+    "title",
+    "summary",
+    "bodyMarkdown",
+    "tagsText",
+    "coverSrc",
+    "coverAlt",
+    "publishedOn",
+  ] as const) {
     const message = fieldErrors[field]?.[0];
     if (message) errors[field] = message;
   }
