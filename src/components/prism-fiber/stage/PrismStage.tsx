@@ -17,6 +17,7 @@ import {
   ACESFilmicToneMapping,
   PerspectiveCamera,
   SRGBColorSpace,
+  TOUCH,
 } from "three";
 
 import { cn } from "../../ui/utils";
@@ -57,6 +58,9 @@ interface PrismHomeCameraProps {
   homeFrame?: PrismHomeFrame;
   homeViewRef: MutableRefObject<(() => void) | null>;
 }
+
+// One finger is left to the page so it can always scroll; two fingers rotate.
+const TOUCH_GESTURES = { TWO: TOUCH.DOLLY_ROTATE };
 
 function PrismHomeCamera({
   centersDuringDiscovery,
@@ -213,7 +217,7 @@ export const PrismStage = forwardRef<PrismStageHandle, PrismStageProps>(
     return (
       <section
         aria-label="Interactive prism stage"
-        className={cn("relative size-full", className)}
+        className={cn("relative size-full bg-surface", className)}
       >
         <Canvas
           camera={{
@@ -222,7 +226,10 @@ export const PrismStage = forwardRef<PrismStageHandle, PrismStageProps>(
             near: 0.1,
             position: [0, 0, DEFAULT_CAMERA_DISTANCE],
           }}
-          className="size-full"
+          // R3F routes pointer events through this element, so OrbitControls sets
+          // touch-action: none here, trapping vertical swipes. Rotation is horizontal
+          // only, so the page keeps vertical panning.
+          className="size-full touch-pan-y!"
           dpr={[1, 2]}
           fallback={
             <p className="m-0 grid size-full place-items-center text-foreground">
@@ -261,6 +268,7 @@ export const PrismStage = forwardRef<PrismStageHandle, PrismStageProps>(
             makeDefault
             enableDamping
             enablePan={false}
+            touches={TOUCH_GESTURES}
             enableZoom={allowsCameraZoom}
             dampingFactor={0.08}
             minDistance={1.2}
