@@ -69,7 +69,7 @@ export function LabThemeShell({ children }: LabThemeShellProps) {
   );
 
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div className="min-h-screen bg-surface font-sans text-foreground">
       {hasCustomNavigationPlacement ? (
         children(navigation)
       ) : (
