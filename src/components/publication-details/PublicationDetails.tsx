@@ -46,7 +46,7 @@ export function PublicationDetails({ publication }: PublicationDetailsProps) {
       <ReadingProgress />
 
       <div
-        className="relative h-[max(220px,30svh)] w-full overflow-hidden"
+        className="relative flex min-h-[max(220px,30svh)] w-full items-end overflow-hidden"
       >
         <Image
           alt={publication.cover.alt}
@@ -60,7 +60,7 @@ export function PublicationDetails({ publication }: PublicationDetailsProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/95 via-black/35 to-transparent"
         />
-        <SectionContainer className="absolute inset-x-0 bottom-0 pb-8">
+        <SectionContainer className="relative pt-24 pb-8">
           <h1
             className="w-full text-balance text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl"
             id="publication-title"
