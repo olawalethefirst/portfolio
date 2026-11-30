@@ -49,14 +49,14 @@ export function CmsShell({ children }: { children: ReactNode }) {
   );
   return (
     <CmsPreviewVisibility value={setPreview}>
-    <div className={preview ? "min-h-dvh bg-surface text-foreground" : "min-h-dvh bg-background text-foreground md:grid md:grid-cols-[15rem_minmax(0,1fr)]"}>
+    <div className={preview ? "min-h-lvh bg-surface text-foreground" : "min-h-lvh bg-background text-foreground md:grid md:grid-cols-[15rem_minmax(0,1fr)]"}>
       {!preview && <a
         href="#cms-main"
         className="sr-only z-50 bg-surface p-4 focus:not-sr-only focus:fixed"
       >
         Skip to content
       </a>}
-      {!preview && <aside className="sticky top-0 hidden h-dvh flex-col border-r border-border bg-surface px-5 py-8 md:flex">
+      {!preview && <aside className="sticky top-0 hidden h-lvh flex-col border-r border-border bg-surface px-5 py-8 md:flex">
         <p className="text-lg font-semibold tracking-tight">
           Content studio<span className="text-accent">.</span>
         </p>
@@ -105,7 +105,7 @@ export function CmsShell({ children }: { children: ReactNode }) {
             </div>
           </SectionContainer>
         </header>}
-        <main id="cms-main" className={preview ? "min-h-dvh" : undefined}>
+        <main id="cms-main" className={preview ? "min-h-lvh" : undefined}>
           {/* One stable element: toggling preview must not remount the screen. */}
           <div className={preview ? undefined : cn(sectionContainerClassName, "py-8 sm:py-12")}>
             {children}

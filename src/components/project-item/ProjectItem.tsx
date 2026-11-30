@@ -56,7 +56,7 @@ export function ProjectItem({
     <article
       aria-labelledby={titleId}
       className={cn(
-        "sticky top-0 min-h-dvh overflow-hidden bg-surface text-foreground [--project-edge-clearance:4.5rem]",
+        "sticky top-0 min-h-lvh overflow-hidden bg-surface text-foreground [--project-edge-clearance:4.5rem]",
         className,
       )}
       ref={articleRef}

@@ -60,7 +60,7 @@ export function PrismHeroLayoutLab({
     <LabThemeShell>
       {(navigation) => (
         <main
-          className="relative isolate min-h-dvh bg-surface font-sans text-foreground"
+          className="relative isolate min-h-lvh bg-surface font-sans text-foreground"
           id="layout-review"
         >
           <div
@@ -71,10 +71,10 @@ export function PrismHeroLayoutLab({
 
           <section
             aria-label="Prism scroll discovery"
-            className="sticky top-0 z-0 h-[200dvh] w-full"
+            className="sticky top-0 z-0 h-[200lvh] w-full"
             data-testid="prism-scroll-runway"
           >
-            <div className="sticky top-0 h-dvh w-full">
+            <div className="sticky top-0 h-lvh w-full">
               <PrismHeroLayout
                 content={content}
                 ref={heroRef}
@@ -84,7 +84,7 @@ export function PrismHeroLayoutLab({
           </section>
 
           <Surface
-            className="relative z-10 min-h-dvh w-full"
+            className="relative z-10 min-h-lvh w-full"
             data-testid="prism-glass-panel"
             material="glass"
           >
@@ -100,9 +100,9 @@ export function PrismHeroLayoutLab({
               <div className="pointer-events-none relative z-20 min-h-0 [grid-area:1/1]">
                 <div
                   aria-hidden="true"
-                  className="h-[calc(100dvh-var(--navigation-bottom-offset))]"
+                  className="h-[calc(100lvh-var(--navigation-bottom-offset))]"
                 />
-                <div className="sticky top-[calc(100dvh-var(--navigation-bottom-offset))] h-0">
+                <div className="sticky top-[calc(100lvh-var(--navigation-bottom-offset))] h-0">
                   <div className="absolute inset-x-0 bottom-0">
                     {navigation}
                   </div>

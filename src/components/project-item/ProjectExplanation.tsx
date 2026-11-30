@@ -37,7 +37,7 @@ export function ProjectExplanation({
             >
               <Popover.Dialog
                 aria-label={`${label} — ${name}`}
-                className="max-h-[min(24rem,calc(100dvh-2rem))] overflow-y-auto p-4 outline-none"
+                className="max-h-[min(24rem,calc(100lvh-2rem))] overflow-y-auto p-4 outline-none"
               >
                 <Popover.Heading className="mb-2 text-sm font-semibold" level={3}>
                   {label}

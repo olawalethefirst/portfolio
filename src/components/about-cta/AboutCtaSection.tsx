@@ -70,7 +70,7 @@ export function AboutCtaSection({
       ref={sectionRef}
       gridOpacity={0.2}
       aria-labelledby={titleId}
-      className="relative flex min-h-dvh items-center bg-surface pt-16 pb-[var(--navigation-bottom-clearance)] lg:pt-28"
+      className="relative flex min-h-lvh items-center bg-surface pt-16 pb-[var(--navigation-bottom-clearance)] lg:pt-28"
     >
       <SectionContainer>
         <h2

@@ -193,7 +193,7 @@ export const NavigationPanelContent = memo(function NavigationPanelContent({
    */
   return (
     <Surface
-      className="flex max-h-[min(70dvh,36rem)] flex-col overflow-hidden rounded-2xl inset-ring inset-ring-border"
+      className="flex max-h-[min(70lvh,36rem)] flex-col overflow-hidden rounded-2xl inset-ring inset-ring-border"
       material="solid"
     >
       <Tabs

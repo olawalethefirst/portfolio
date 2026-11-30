@@ -15,7 +15,7 @@ export default async function ContactPage() {
   if (!destinations) throw new Error("Social content was not found.");
   return (
     <LabThemeShell>
-      <main className="min-h-dvh bg-surface text-foreground">
+      <main className="min-h-lvh bg-surface text-foreground">
         <h1 className="sr-only">Contact</h1>
         <ContactPreview destinations={destinations} />
       </main>

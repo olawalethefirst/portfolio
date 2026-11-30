@@ -28,7 +28,7 @@ export function ProjectsSection({
       {projects.map((project, index) => (
         <ProjectItem {...project} key={project.id} stackIndex={index + 1} />
       ))}
-      <div aria-hidden="true" className="h-[25dvh]" />
+      <div aria-hidden="true" className="h-[25lvh]" />
     </section>
   );
 }

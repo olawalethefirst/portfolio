@@ -19,14 +19,14 @@ export function PublicationsSection({
     <section
       id="publications"
       aria-labelledby="publications-heading"
-      className={`relative text-foreground${layout === "overlapping" ? " -mb-[100dvh]" : ""}`}
+      className={`relative text-foreground${layout === "overlapping" ? " -mb-[100lvh]" : ""}`}
     >
       <SectionContainer>
         <SectionHeading id="publications-heading">Publications</SectionHeading>
         {!publications.length && emptyState ? (
           emptyState
         ) : (
-          <div className="grid auto-rows-fr grid-cols-1 gap-6 pb-[calc(100dvh+5rem)] lg:grid-cols-2 lg:gap-8 sm:pb-[calc(100dvh+6rem)]">
+          <div className="grid auto-rows-fr grid-cols-1 gap-6 pb-[calc(100lvh+5rem)] lg:grid-cols-2 lg:gap-8 sm:pb-[calc(100lvh+6rem)]">
             {publications.map(({ id, ...publication }) => (
               <PublicationCard
                 {...publication}
