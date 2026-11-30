@@ -139,11 +139,7 @@ export function PublicationComments({
               </li>
             ))}
           </ol>
-        ) : (
-          <p className="mt-10 text-muted">
-            Start the conversation with your perspective.
-          </p>
-        )}
+        ) : null}
       </SectionContainer>
     </section>
   );
