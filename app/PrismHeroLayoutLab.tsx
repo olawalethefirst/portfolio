@@ -101,9 +101,9 @@ export function PrismHeroLayoutLab({
               <div className="pointer-events-none relative z-20 min-h-0 [grid-area:1/1]">
                 <div
                   aria-hidden="true"
-                  className="h-[calc(100lvh-var(--navigation-bottom-offset))]"
+                  className="h-[calc(100dvh-var(--navigation-bottom-offset))]"
                 />
-                <div className="sticky top-[calc(100lvh-var(--navigation-bottom-offset))] h-0">
+                <div className="sticky top-[calc(100dvh-var(--navigation-bottom-offset))] h-0">
                   <div className="absolute inset-x-0 bottom-0">
                     {navigation}
                   </div>
