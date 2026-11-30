@@ -193,7 +193,7 @@ export function PublicationWriting({
   return (
     <section
       aria-label="Article writing workspace"
-      className="min-h-dvh bg-surface text-foreground"
+      className="min-h-lvh bg-surface text-foreground"
     >
       <fieldset disabled={pending} aria-busy={pending} className="min-w-0">
         <Tabs

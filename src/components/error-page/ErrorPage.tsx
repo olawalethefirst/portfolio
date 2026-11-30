@@ -18,7 +18,7 @@ export function ErrorPage({
   href?: string;
 }) {
   return (
-    <main className="grid min-h-dvh place-items-center bg-surface text-foreground">
+    <main className="grid min-h-lvh place-items-center bg-surface text-foreground">
       <SectionContainer className="flex flex-col items-center py-16 text-center">
         <PlugDisconnectedIcon className="size-40 text-muted sm:size-56" />
         <h1 className="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>

@@ -76,7 +76,7 @@ export const PrismHeroLayout = forwardRef<
 
   return (
     <section
-      className="relative h-dvh w-full overflow-hidden"
+      className="relative h-lvh w-full overflow-hidden"
       data-testid="prism-hero"
     >
       <div

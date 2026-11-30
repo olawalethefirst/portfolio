@@ -14,5 +14,5 @@ export function PublicationCollectionPreview({ records }: { records: readonly Pu
     tags: publicationTags(published.tagsText),
     href: `/publications/${id}`,
   }] : []);
-  return <PublicationsSection publications={publications} layout="standalone" emptyState={<CmsEmptyState title="No published publications" description="Publish a publication to preview it in this section." />} />;
+  return <PublicationsSection publications={publications} emptyState={<CmsEmptyState title="No published publications" description="Publish a publication to preview it in this section." />} />;
 }

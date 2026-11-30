@@ -38,7 +38,7 @@ export function AdminLogin({
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-background px-6 py-12 text-foreground">
+    <main className="grid min-h-lvh place-items-center bg-background px-6 py-12 text-foreground">
       <div className="w-full max-w-[25rem] text-center">
         <h1 className="mb-8 text-3xl font-semibold tracking-tight">
           Content Studio

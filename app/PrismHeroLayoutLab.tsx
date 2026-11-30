@@ -60,7 +60,7 @@ export function PrismHeroLayoutLab({
     <LabThemeShell>
       {(navigation) => (
         <main
-          className="relative isolate min-h-dvh bg-surface font-sans text-foreground"
+          className="relative isolate min-h-lvh bg-surface font-sans text-foreground"
           id="layout-review"
         >
           <div
@@ -71,20 +71,21 @@ export function PrismHeroLayoutLab({
 
           <section
             aria-label="Prism scroll discovery"
-            className="sticky top-0 z-0 h-[200dvh] w-full"
+            className="sticky top-0 z-0 w-full"
             data-testid="prism-scroll-runway"
           >
-            <div className="sticky top-0 h-dvh w-full">
+            <div className="sticky top-0 h-lvh w-full">
               <PrismHeroLayout
                 content={content}
                 ref={heroRef}
                 allowsCameraZoom={false}
               />
             </div>
+            <div className="h-lvh w-full" />
           </section>
 
           <Surface
-            className="relative z-10 min-h-dvh w-full"
+            className="relative z-10 min-h-lvh w-full"
             data-testid="prism-glass-panel"
             material="glass"
           >
