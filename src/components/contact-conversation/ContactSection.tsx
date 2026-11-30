@@ -6,7 +6,7 @@ import { SectionContainer } from "@/src/components/ui/SectionContainer";
 import { cn } from "@/src/components/ui/utils";
 
 export function ContactSection({ children, className, id = "contact" }: { children: ReactNode; className?: string; id?: string }) {
-  return <PerspectiveGridSection gridOpacity={0.2} id={id} className={cn("relative left-1/2 isolate flex min-h-lvh w-dvw -translate-x-1/2 items-center overflow-hidden bg-background", className)}>
+  return <PerspectiveGridSection gridOpacity={0.2} id={id} className={cn("relative left-1/2 isolate flex min-h-lvh w-dvw -translate-x-1/2 items-center overflow-hidden bg-surface", className)}>
     <SectionContainer className="grid min-h-lvh w-full content-center gap-16 pt-20 pb-[var(--navigation-bottom-clearance)] lg:h-[min(100lvh,56rem)] lg:min-h-0 lg:grid-cols-2 lg:content-normal lg:pt-24 lg:pb-[var(--navigation-bottom-clearance)]">{children}</SectionContainer>
   </PerspectiveGridSection>;
 }

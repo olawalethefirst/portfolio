@@ -71,7 +71,7 @@ export function PrismHeroLayoutLab({
 
           <section
             aria-label="Prism scroll discovery"
-            className="sticky top-0 z-0 h-[200lvh] w-full"
+            className="sticky top-0 z-0 w-full"
             data-testid="prism-scroll-runway"
           >
             <div className="sticky top-0 h-lvh w-full">
@@ -81,6 +81,7 @@ export function PrismHeroLayoutLab({
                 allowsCameraZoom={false}
               />
             </div>
+            <div className="h-lvh w-full" />
           </section>
 
           <Surface

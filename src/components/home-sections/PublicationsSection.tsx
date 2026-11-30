@@ -9,24 +9,22 @@ import { SectionHeading } from "@/src/components/ui/SectionHeading";
 export function PublicationsSection({
   publications,
   emptyState,
-  layout = "overlapping",
 }: {
   publications: readonly (PublicationCardProps & { id?: string })[];
   emptyState?: ReactNode;
-  layout?: "overlapping" | "standalone";
 }) {
   return (
     <section
       id="publications"
       aria-labelledby="publications-heading"
-      className={`relative text-foreground${layout === "overlapping" ? " -mb-[100lvh]" : ""}`}
+      className={`relative text-foreground`}
     >
       <SectionContainer>
         <SectionHeading id="publications-heading">Publications</SectionHeading>
         {!publications.length && emptyState ? (
           emptyState
         ) : (
-          <div className="grid auto-rows-fr grid-cols-1 gap-6 pb-[calc(100lvh+5rem)] lg:grid-cols-2 lg:gap-8 sm:pb-[calc(100lvh+6rem)]">
+          <div className="grid auto-rows-fr grid-cols-1 gap-6 pb-[5rem] lg:grid-cols-2 lg:gap-8 sm:pb-[6rem]">
             {publications.map(({ id, ...publication }) => (
               <PublicationCard
                 {...publication}
